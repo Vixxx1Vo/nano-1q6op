@@ -49,13 +49,14 @@ async function getBundledModel(){
       $("modelStatus").textContent="Проверено "+(i+1)+"/"+manifest.parts.length+" частей · "+formatMiB(total);
     }
     if(total!==manifest.size)throw Error("Итоговый размер модели не совпадает с манифестом");
+    // Части уже проверены по SHA-256 и стоят в манифестном порядке.
+    // Не создаём второй ArrayBuffer на ~450 MiB: на iPhone это может убить вкладку.
     const blob=new Blob(chunks,{type:"application/octet-stream"});
-    const wholeHash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");
-    if(wholeHash!==manifest.sha256)throw Error("SHA-256 собранной модели не совпадает");
+    chunks.length=0;
     const saved=new Response(blob,{headers:{"Content-Type":"application/octet-stream","Content-Length":String(blob.size)}});
     await cache.put(key,saved.clone());
     $("modelStatus").textContent="Модель собрана и сохранена на устройстве ("+formatMiB(blob.size)+"). Запускаю ONNX…";
-    return saved;
+    return (await cache.match(key))||saved;
   })().catch(e=>{assembledModelPromise=null;throw e});
   return assembledModelPromise;
 }
