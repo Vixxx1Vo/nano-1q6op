@@ -1,11 +1,91 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>nano-1q6op</title><link rel="stylesheet" href="./style.css"></head>
-<body><main class="shell">
-<header class="topbar"><div><p class="eyebrow">LOCAL AI · EXPERIMENTAL</p><h1>nano<span>-1q6op</span></h1><p class="sub">Локальный ИИ-помощник</p></div><button id="settingsOpen" class="icon-btn" aria-label="Настройки">⚙</button></header>
-<section class="chat-panel"><div id="chat" class="chat" aria-live="polite"><article class="message assistant"><div class="avatar">n</div><div class="bubble"><b>Привет! Я nano.</b><p>Я работаю локально на твоём устройстве. Загрузи модель в настройках, чтобы начать диалог.</p></div></article></div>
-<form id="chatForm" class="composer"><textarea id="messageInput" rows="1" placeholder="Напиши сообщение…" autocomplete="off"></textarea><button id="sendBtn" class="send" type="submit" aria-label="Отправить">➤</button></form>
-<div class="chat-hint"><span id="connection">Локальная модель не загружена</span><span id="memoryCount">0 знаний</span></div></section>
-<section class="learn-panel"><div class="section-head"><div><p class="eyebrow">TEACH NANO</p><h2>Научи её новому</h2></div><span class="chip">память</span></div><p class="muted">Локальная модель будет генерировать ответы на устройстве. Добавленные знания подмешиваются в контекст, а не заменяют генерацию.</p><label for="teachQuestion">Вопрос / тема</label><input id="teachQuestion" placeholder="Что такое Flipper Zero?"><label for="teachAnswer">Правильный ответ</label><textarea id="teachAnswer" rows="3" placeholder="Flipper Zero — портативный мультитул для работы с…"></textarea><button id="teachBtn" class="secondary">＋ Запомнить знание</button><div id="knowledgeList" class="knowledge-list"></div></section>
-<section class="learn-panel"><div class="section-head"><div><p class="eyebrow">NEURAL CLASSIFIER</p><h2>Обучение классификатора</h2></div><span class="chip">67 весов</span></div><p class="muted">Это отдельная маленькая нейросеть 6→6→3. Она учится распознавать тип сообщения. Обучение действительно меняет значения весов через backpropagation, но не превращает её в генеративную языковую модель.</p><label for="sampleText">Пример текста</label><textarea id="sampleText" rows="2" placeholder="Например: привет, как дела?"></textarea><label for="sampleClass">Правильный класс</label><select id="sampleClass"><option value="0">Приветствие</option><option value="1">Вопрос</option><option value="2">Команда / действие</option></select><button id="addSampleBtn" class="secondary">Добавить пример</button><div class="train-grid"><label>Эпохи<input id="epochs" type="number" min="1" max="2000" value="100"></label><label>Скорость обучения<input id="learningRate" type="number" min=".0001" max="1" step=".001" value=".08"></label></div><button id="trainBtn" class="primary">Обучить на примерах</button><p id="trainStatus" class="muted">Пока нет обучающих примеров.</p><div class="stats"><div><b id="steps">0</b><small>обновлений весов</small></div><div><b id="loss">—</b><small>последняя loss</small></div><div><b id="accuracy">—</b><small>точность на примерах</small></div></div><div id="samples" class="knowledge-list"></div><details><summary>Посмотреть реальные 67 весов</summary><div id="weights" class="weights"></div></details></section>
-<dialog id="settings"><div class="dialog-head"><h2>Настройки nano</h2><button id="settingsClose" class="icon-btn">✕</button></div><p class="muted">Движок: Qwen2.5 0.5B Instruct · 4-битная версия · WASM CPU. Первый запуск скачает веса модели; после кэширования она сможет работать офлайн.</p><button id="loadModelBtn" class="secondary">Загрузить локальную модель</button><p id="modelStatus" class="muted">Модель ещё не загружена.</p><label class="toggle"><input id="webEnabled" type="checkbox"> Интернет-поиск (будущий этап API)</label><label class="toggle"><input id="autoLearn" type="checkbox"> Автоматически сохранять ответы из интернета</label><p class="muted">Если включено, найденные краткие ответы добавляются в локальную память.</p><div class="stats"><div><b id="settingKnowledge">0</b><small>знаний в памяти</small></div><div><b id="settingSamples">0</b><small>примеров классификатора</small></div><div><b id="settingSteps">0</b><small>обновлений</small></div></div><button id="exportBtn" class="secondary">Экспорт памяти и модели</button><label for="importFile" class="file-label">Импорт резервной копии<input id="importFile" type="file" accept="application/json"></label><button id="resetBtn" class="danger">Сбросить всё</button></dialog>
-</main><script src="./app.js"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="Локальный ИИ-помощник nano-1q6op">
+  <title>nano — локальный ИИ</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="./" aria-label="nano — главная">
+        <span class="brand-mark">n<span>·</span></span>
+        <span class="brand-copy"><strong>nano</strong><small>локальный интеллект</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="status-pill"><i></i><span id="connection">Локальная модель не загружена</span></span>
+        <button id="settingsOpen" class="icon-btn" type="button" aria-label="Открыть настройки" title="Настройки">☼</button>
+      </div>
+    </header>
+
+    <section class="conversation">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb"><span>n</span><i></i></div>
+        <p class="kicker">ТВОЙ ЛОКАЛЬНЫЙ ПОМОЩНИК</p>
+        <h1>Привет.<br><em>О чём думаем?</em></h1>
+        <p class="welcome-copy">Диалог с ИИ прямо в браузере. Без аккаунта и отправки переписки на сервер.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Объясни, как работает нейросеть простыми словами"><span>✳</span> Объясни сложную тему</button>
+          <button class="suggestion" data-prompt="Помоги придумать идею для проекта на JavaScript"><span>⌘</span> Придумай проект</button>
+          <button class="suggestion" data-prompt="Составь план изучения Rust на месяц"><span>↗</span> Составь план</button>
+        </div>
+      </div>
+      <div id="chat" class="chat" aria-live="polite">
+        <article class="message assistant"><div class="message-avatar">n</div><div class="message-content"><div class="message-author">nano <span>только что</span></div><div class="bubble"><p>Привет! Я nano — локальный ИИ-помощник. Загрузи модель в настройках, и можно начинать общение.</p></div></div></article>
+      </div>
+    </section>
+
+    <footer class="composer-wrap">
+      <form id="chatForm" class="composer glass">
+        <button class="attach-btn" type="button" id="settingsShortcut" aria-label="Инструменты и настройки" title="Настройки">＋</button>
+        <textarea id="messageInput" rows="1" placeholder="Спроси что-нибудь…" autocomplete="off" aria-label="Сообщение"></textarea>
+        <button id="sendBtn" class="send-btn" type="submit" aria-label="Отправить сообщение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+      </form>
+      <div class="composer-meta"><span>nano может ошибаться — проверяй важные факты</span><span id="memoryCount">0 знаний в памяти</span></div>
+    </footer>
+  </main>
+
+  <dialog id="settings" class="settings-dialog">
+    <div class="dialog-top"><div><p class="kicker">ПАНЕЛЬ УПРАВЛЕНИЯ</p><h2>Настройки nano</h2></div><button id="settingsClose" class="icon-btn close-btn" type="button" aria-label="Закрыть">×</button></div>
+    <section class="settings-section model-card">
+      <div class="section-title"><span class="section-icon">✧</span><div><h3>Локальная модель</h3><p>Qwen2.5 · 0.5B · 4-bit</p></div></div>
+      <p class="section-description">Модель запускается на устройстве через WebAssembly. При первом запуске потребуется скачать веса; на iPhone загрузка может занять время.</p>
+      <button id="loadModelBtn" class="action-btn" type="button">Загрузить модель <span>↗</span></button>
+      <p id="modelStatus" class="inline-status">Модель ещё не загружена.</p>
+    </section>
+    <section class="settings-section">
+      <div class="section-title"><span class="section-icon">⌁</span><div><h3>Память</h3><p>Факты, которые nano сможет использовать в ответах</p></div></div>
+      <label for="teachQuestion">Тема или вопрос</label><input id="teachQuestion" placeholder="Например: Что такое Flipper Zero?">
+      <label for="teachAnswer">Информация</label><textarea id="teachAnswer" rows="3" placeholder="Напиши факт, который нужно сохранить…"></textarea>
+      <button id="teachBtn" class="soft-btn" type="button">＋ Сохранить знание</button>
+      <div id="knowledgeList" class="knowledge-list"></div>
+    </section>
+    <section class="settings-section">
+      <div class="section-title"><span class="section-icon">⌘</span><div><h3>Экспериментальное обучение</h3><p>Небольшой классификатор, отдельно от языковой модели</p></div></div>
+      <div class="notice">Это нейросеть 6→6→3 с 67 обучаемыми параметрами. Она учится определять тип сообщения, но не обучает Qwen и не создаёт новые языковые способности.</div>
+      <label for="sampleText">Пример сообщения</label><textarea id="sampleText" rows="2" placeholder="Например: Привет, как дела?"></textarea>
+      <label for="sampleClass">Правильная категория</label>
+      <select id="sampleClass"><option value="0">Приветствие</option><option value="1">Вопрос</option><option value="2">Команда / действие</option></select>
+      <button id="addSampleBtn" class="soft-btn" type="button">Добавить пример</button>
+      <div id="samples" class="knowledge-list"></div>
+      <div class="two-fields"><label>Эпохи<input id="epochs" type="number" min="1" max="2000" value="100"></label><label>Скорость обучения<input id="learningRate" type="number" min=".0001" max="1" step=".001" value=".08"></label></div>
+      <button id="trainBtn" class="action-btn" type="button">Обучить классификатор <span>↗</span></button>
+      <p id="trainStatus" class="inline-status">Пока нет обучающих примеров.</p>
+      <div class="metrics"><div><b id="steps">0</b><small>обновлений весов</small></div><div><b id="loss">—</b><small>последняя loss</small></div><div><b id="accuracy">—</b><small>точность</small></div></div>
+      <details class="weights-details"><summary>Посмотреть 67 весов</summary><div id="weights" class="weights"></div></details>
+    </section>
+    <section class="settings-section">
+      <div class="section-title"><span class="section-icon">⇅</span><div><h3>Данные</h3><p>Резервная копия локальной памяти и обучения</p></div></div>
+      <div class="data-actions"><button id="exportBtn" class="soft-btn" type="button">Экспортировать</button><label class="file-label">Импортировать<input id="importFile" type="file" accept="application/json"></label></div>
+      <button id="resetBtn" class="danger-btn" type="button">Сбросить все данные</button>
+    </section>
+    <p class="dialog-foot">nano-1q6op · экспериментальный локальный проект</p>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
