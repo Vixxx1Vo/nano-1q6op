@@ -1,0 +1,55 @@
+name: Package Qwen model parts
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: ONNX variant to package
+        required: true
+        type: choice
+        options:
+          - q4f16
+          - q8
+        default: q4f16
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download selected ONNX model
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/source work/parts
+          if [ "$VARIANT" = "q4f16" ]; then
+            FILE="model_q4f16.onnx"
+          else
+            FILE="model_quantized.onnx"
+          fi
+          URL="https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/main/onnx/$FILE"
+          curl -fL --retry 5 --retry-delay 3 "$URL" -o "work/source/$FILE"
+          echo "MODEL_FILE=$FILE" >> "$GITHUB_ENV"
+
+      - name: Split into GitHub-compatible transport parts
+        run: |
+          python scripts/split-model.py "work/source/$MODEL_FILE" work/parts --chunk-mib 90 --name "$MODEL_FILE"
+          cp work/parts/parts-manifest.json "work/$MODEL_FILE.parts-manifest.json"
+
+      - name: Publish model parts as a GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: qwen2.5-0.5b-${{ inputs.variant }}-parts-v1
+          name: Qwen2.5 0.5B ${{ inputs.variant }} model parts
+          make_latest: false
+          files: |
+            work/parts/part-*.bin
+            work/parts/parts-manifest.json
+          fail_on_unmatched_files: true
+          generate_release_notes: false
