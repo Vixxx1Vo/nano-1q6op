@@ -71,6 +71,8 @@ async function loadLocalModel(){if(localGenerator)return localGenerator;if(model
 const API_STORE="nano-api-connections-v1";
 const API_PRESETS={
  openrouter:{name:"OpenRouter",endpoint:"https://openrouter.ai/api/v1/chat/completions",model:"openrouter/free",kind:"openai"},
+ deepseek:{name:"DeepSeek",endpoint:"https://api.deepseek.com/v1/chat/completions",model:"deepseek-chat",kind:"openai"},
+ deepseek_reasoner:{name:"DeepSeek Reasoner",endpoint:"https://api.deepseek.com/v1/chat/completions",model:"deepseek-reasoner",kind:"openai"},
  gemini:{name:"Google Gemini",endpoint:"https://generativelanguage.googleapis.com/v1beta/models",model:"gemini-2.5-flash",kind:"gemini"},
  groq:{name:"Groq",endpoint:"https://api.groq.com/openai/v1/chat/completions",model:"openai/gpt-oss-20b",kind:"openai"},
  cerebras:{name:"Cerebras",endpoint:"https://api.cerebras.ai/v1/chat/completions",model:"gpt-oss-120b",kind:"openai"},
