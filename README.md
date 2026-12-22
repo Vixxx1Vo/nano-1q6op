@@ -10,8 +10,10 @@
 - Google Gemini API.
 - Groq.
 - Cerebras.
-- GitHub Models.
-- Hugging Face Inference Router.
+- Cohere Compatibility API — пробный ключ для оценки, не production.
+- NVIDIA NIM — доступ для прототипирования и тестов.
+- SambaNova Cloud — условия и лимиты проверяйте в кабинете.
+- Z.ai / GLM — Flash-модели; бесплатная доступность зависит от аккаунта.
 - Cloudflare Workers AI.
 - Любой другой OpenAI-совместимый endpoint.
 
