@@ -77,6 +77,10 @@ const API_PRESETS={
  github:{name:"GitHub Models",endpoint:"https://models.github.ai/inference/chat/completions",model:"openai/gpt-4.1-mini",kind:"openai"},
  huggingface:{name:"Hugging Face",endpoint:"https://router.huggingface.co/v1/chat/completions",model:"Qwen/Qwen3-4B-Instruct-2507",kind:"openai"},
  cloudflare:{name:"Cloudflare Workers AI",endpoint:"",model:"@cf/meta/llama-3.1-8b-instruct",kind:"openai"},
+ cohere:{name:"Cohere",endpoint:"https://api.cohere.ai/compatibility/v1/chat/completions",model:"command-a-03-2025",kind:"openai"},
+ nvidia:{name:"NVIDIA NIM",endpoint:"https://integrate.api.nvidia.com/v1/chat/completions",model:"meta/llama-3.3-70b-instruct",kind:"openai"},
+ sambanova:{name:"SambaNova Cloud",endpoint:"https://api.sambanova.ai/v1/chat/completions",model:"gpt-oss-120b",kind:"openai"},
+ zai:{name:"Z.ai / GLM",endpoint:"https://api.z.ai/api/paas/v4/chat/completions",model:"glm-4.7-flash",kind:"openai"},
  custom:{name:"Custom OpenAI-compatible",endpoint:"",model:"",kind:"openai"}
 };
 let apiConnections=[];
