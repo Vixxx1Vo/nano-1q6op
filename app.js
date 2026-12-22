@@ -74,7 +74,7 @@ const API_PRESETS={
  gemini:{name:"Google Gemini",endpoint:"https://generativelanguage.googleapis.com/v1beta/models",model:"gemini-2.5-flash",kind:"gemini"},
  groq:{name:"Groq",endpoint:"https://api.groq.com/openai/v1/chat/completions",model:"openai/gpt-oss-20b",kind:"openai"},
  cerebras:{name:"Cerebras",endpoint:"https://api.cerebras.ai/v1/chat/completions",model:"gpt-oss-120b",kind:"openai"},
- github:{name:"GitHub Models",endpoint:"https://models.inference.ai.azure.com/chat/completions",model:"openai/gpt-4.1-mini",kind:"openai"},
+ github:{name:"GitHub Models",endpoint:"https://models.github.ai/inference/chat/completions",model:"openai/gpt-4.1-mini",kind:"openai"},
  huggingface:{name:"Hugging Face",endpoint:"https://router.huggingface.co/v1/chat/completions",model:"Qwen/Qwen3-4B-Instruct-2507",kind:"openai"},
  cloudflare:{name:"Cloudflare Workers AI",endpoint:"",model:"@cf/meta/llama-3.1-8b-instruct",kind:"openai"},
  custom:{name:"Custom OpenAI-compatible",endpoint:"",model:"",kind:"openai"}
@@ -132,5 +132,5 @@ $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{
 $("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.model||!Array.isArray(x.knowledge))throw Error("Неверный формат");state={...state,...x,settings:{web:false,auto:false,...x.settings}};save();renderAll();alert("Резервная копия импортирована.")}catch(err){alert("Ошибка импорта: "+err.message)}e.target.value=""};
 $("resetBtn").onclick=()=>{if(!confirm("Удалить память, примеры и обученные веса?"))return;state={model:fresh(),samples:[],steps:0,loss:null,knowledge:[],settings:{web:false,auto:false}};save();renderAll();$("settings").close()};
 function renderAll(){renderKnowledge();renderSamples();renderStats();renderWeights()}
-$("connection").textContent=navigator.onLine?"Локальная модель не загружена":"Офлайн · модель не загружена";window.addEventListener("online",()=>{if(!localGenerator)$("connection").textContent="Интернет доступен · модель не загружена"});window.addEventListener("offline",()=> $("connection").textContent=localGenerator?"Qwen2.5 · готова":"Офлайн · модель не загружена");renderAll();
+$("connection").textContent=navigator.onLine?"Локальная модель не загружена":"Офлайн · модель не загружена";window.addEventListener("online",()=>{if(!localGenerator)$("connection").textContent="Интернет доступен · модель не загружена"});window.addEventListener("offline",()=> $("connection").textContent=localGenerator?"Qwen2.5 · готова":"Офлайн · модель не загружена");renderAll();fillApiPreset();renderApis();
 })();
