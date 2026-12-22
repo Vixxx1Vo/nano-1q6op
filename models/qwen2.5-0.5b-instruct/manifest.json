@@ -1,0 +1,67 @@
+{
+  "name": "Qwen2.5-0.5B-Instruct",
+  "format": "ONNX",
+  "runtime": "@huggingface/transformers",
+  "runtimeVersion": "3.5.2",
+  "upstream": "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct",
+  "variant": {
+    "webgpu": "q4f16",
+    "wasm": "q8"
+  },
+  "files": [
+    {
+      "path": "config.json",
+      "role": "model configuration",
+      "source": "config.json"
+    },
+    {
+      "path": "generation_config.json",
+      "role": "generation defaults",
+      "source": "generation_config.json"
+    },
+    {
+      "path": "tokenizer.json",
+      "role": "tokenizer vocabulary and rules",
+      "source": "tokenizer.json"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "role": "tokenizer configuration",
+      "source": "tokenizer_config.json"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "role": "special token mapping",
+      "source": "special_tokens_map.json"
+    },
+    {
+      "path": "added_tokens.json",
+      "role": "additional tokens",
+      "source": "added_tokens.json"
+    },
+    {
+      "path": "vocab.json",
+      "role": "token vocabulary",
+      "source": "vocab.json"
+    },
+    {
+      "path": "merges.txt",
+      "role": "BPE merge rules",
+      "source": "merges.txt"
+    },
+    {
+      "path": "onnx/model_q4f16.onnx",
+      "role": "WebGPU Q4F16 weights",
+      "source": "onnx/model_q4f16.onnx",
+      "approxSizeMB": 483
+    },
+    {
+      "path": "onnx/model_q8.onnx",
+      "role": "WASM Q8 weights",
+      "source": "onnx/model_quantized.onnx",
+      "approxSizeMB": 512
+    }
+  ],
+  "status": "metadata-only; model weights are not yet vendored into this GitHub repository",
+  "note": "ONNX weights must be converted to valid external-data shards before they can be stored as multiple sub-100-MB Git files."
+}
