@@ -62,6 +62,6 @@
       "approxSizeMB": 512
     }
   ],
-  "status": "metadata-only; model weights are not yet vendored into this GitHub repository",
-  "note": "ONNX weights must be converted to valid external-data shards before they can be stored as multiple sub-100-MB Git files."
+  "status": "packaging workflow is ready; binary parts are not yet published",
+  "note": "Run GitHub Actions workflow 'Package Qwen model parts' to download the selected upstream ONNX file and publish verified 90 MiB transport parts in a GitHub Release. Parts preserve the exact original ONNX bytes and must be reassembled before runtime loading."
 }
