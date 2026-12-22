@@ -54,8 +54,8 @@
     <div class="dialog-top"><div><p class="kicker">ПАНЕЛЬ УПРАВЛЕНИЯ</p><h2>Настройки nano</h2></div><button id="settingsClose" class="icon-btn close-btn" type="button" aria-label="Закрыть">×</button></div>
     <section class="settings-section model-card">
       <div class="section-title"><span class="section-icon">✧</span><div><h3>Локальная модель</h3><p>Qwen2.5 · 0.5B · 4-bit</p></div></div>
-      <p class="section-description">Модель запускается на устройстве через WebAssembly. При первом запуске потребуется скачать веса; на iPhone загрузка может занять время.</p>
-      <button id="loadModelBtn" class="action-btn" type="button">Загрузить модель <span>↗</span></button>
+      <p class="section-description">Qwen2.5 Q4F16 загружается из нашего GitHub Release частями (около 451 MiB), проверяется и сохраняется в хранилище браузера. Повторно скачивать её при обычном перезаходе не потребуется. Для Q4F16 нужен WebGPU; если его нет, приложение переключится на WASM Q8 из upstream.</p>
+      <button id="loadModelBtn" class="action-btn" type="button">Загрузить нашу модель <span>↗</span></button>
       <p id="modelStatus" class="inline-status">Модель ещё не загружена.</p>
     </section>
     <section class="settings-section">
